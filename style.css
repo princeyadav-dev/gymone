@@ -1,0 +1,628 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #ff5733;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: url('images/hero-gym.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cta-btn {
+  background: #ff5733;
+  padding: 0.8rem 2rem;
+  color: #fff;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  background: #e74c3c;
+}
+
+/* Highlights */
+.highlights {
+  padding: 4rem 2rem;
+  background: #f9f9f9;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.highlight-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 2rem;
+  width: 300px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.highlight-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+}
+
+.highlight-card:hover {
+  transform: translateY(-10px);
+}
+
+/* Fade-in Animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+}
+
+footer a {
+  color: #ff5733;
+}
+
+footer .socials img {
+  width: 25px;
+  margin: 0 0.5rem;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .nav-links {
+    position: fixed;
+    right: -100%;
+    top: 0;
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    transition: 0.3s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Services */
+.services {
+  padding: 4rem 2rem;
+  background: #fff;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #ff5733;
+}
+
+.service-card {
+  background: #fefefe;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+  width: 280px;
+  margin: 1rem;
+  text-align: left;
+  display: inline-block;
+  vertical-align: top;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.service-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-footer .price {
+  font-weight: bold;
+  color: #ff5733;
+}
+
+.service-footer input.quantity {
+  width: 60px;
+  padding: 0.3rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Book Buttons */
+.book-buttons {
+  margin-top: 3rem;
+}
+
+.book-buttons .cta-btn {
+  margin: 0 1rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+}
+
+/* About Section */
+.about {
+  padding: 4rem 2rem;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.about-image img {
+  width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.about-text {
+  max-width: 600px;
+  text-align: left;
+}
+
+.about-text h3 {
+  color: #ff5733;
+  margin-bottom: 1rem;
+}
+
+.about-text ul {
+  list-style-type: disc;
+  margin-left: 1.2rem;
+}
+
+.philosophy {
+  margin-top: 3rem;
+  font-style: italic;
+  color: #555;
+}
+
+/* Contact Section */
+.contact {
+  padding: 4rem 2rem;
+  background: #fff;
+  text-align: center;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-info, .contact-form {
+  background: #f4f4f4;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 350px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.contact-info h3, .contact-form h3 {
+  color: #ff5733;
+  margin-bottom: 1rem;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 0.8rem;
+  background: #ff5733;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #e74c3c;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .about-container, .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Modern Gradient Backgrounds & Fonts */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background: linear-gradient(to right, #fdfbfb, #ebedee);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+
+/* Gradient Buttons with Ripple Effect */
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff5733, #ff8c42);
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s all;
+}
+
+.cta-btn:hover {
+  background: linear-gradient(135deg, #ff8c42, #ff5733);
+  transform: scale(1.05);
+}
+
+.cta-btn:after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(255,255,255,0.3);
+  display: block;
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s, opacity 1s;
+}
+
+.cta-btn:active:after {
+  transform: translate(-50%, -50%) scale(3);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Card Shadow + Glow on Hover */
+.service-card, .highlight-card, .about-image img, .contact-info, .contact-form {
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.service-card:hover, .highlight-card:hover, .about-image img:hover, .contact-info:hover, .contact-form:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 15px 30px rgba(255, 87, 51, 0.25);
+}
+
+/* Hero Enhancements */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  height: 100vh;
+  color: #fff;
+  background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)), url('images/hero-gym.jpg') center/cover no-repeat;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+
+/* Fade-in Animation Upgrade */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gradient Section Backgrounds */
+.highlights {
+  background: linear-gradient(135deg, #fff8f0, #fff0f5);
+}
+
+.services {
+  background: linear-gradient(to right, #fefefe, #fdf0f5);
+}
+
+.about {
+  background: linear-gradient(to right, #f0f4ff, #f5f0ff);
+}
+
+.contact {
+  background: linear-gradient(to right, #fdf8f5, #fff6f8);
+}
+
+/* Image Zoom on Hover */
+.service-card img, .highlight-card img, .about-image img {
+  transition: transform 0.5s;
+}
+
+.service-card img:hover, .highlight-card img:hover, .about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Footer Gradient & Hover */
+footer {
+  background: linear-gradient(135deg, #222, #444);
+  color: #fff;
+}
+
+footer a:hover {
+  color: #ff8c42;
+}
+
+/* Smooth Scroll Enhancement */
+html {
+  scroll-behavior: smooth;
+}
+
+/* WhatsApp & Email Buttons - Premium Look */
+#whatsapp-btn, #email-btn {
+  background: linear-gradient(135deg, #25D366, #128C7E); /* WhatsApp green */
+  color: #fff;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  margin: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#email-btn {
+  background: linear-gradient(135deg, #FF5733, #FF8C42); /* Email orange-red */
+}
+
+#whatsapp-btn:hover, #email-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Optional: Icon inside button */
+#whatsapp-btn::before, #email-btn::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 0.5rem;
+  background-size: cover;
+  vertical-align: middle;
+}
+
+#whatsapp-btn::before {
+  background-image: url('images/whatsapp.png'); /* WhatsApp icon */
+}
+
+#email-btn::before {
+  background-image: url('images/email.png'); /* Email icon */
+}
+
+/* Ripple Effect */
+#whatsapp-btn span.ripple, #email-btn span.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  background: rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* WhatsApp & Email Buttons - Premium Look */
+#whatsapp-btn, #email-btn {
+  background: linear-gradient(135deg, #25D366, #128C7E); /* WhatsApp green */
+  color: #fff;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  margin: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+#email-btn {
+  background: linear-gradient(135deg, #FF5733, #FF8C42);
+}
+
+#whatsapp-btn:hover, #email-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Ripple Effect */
+#whatsapp-btn span.ripple, #email-btn span.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  background: rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

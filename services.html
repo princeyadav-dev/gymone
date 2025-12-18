@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Classes - FitLife</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">FitLife</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2 class="section-title fade-in">Our Classes & Programs</h2>
+    <div class="container">
+      <!-- Card 1 -->
+      <div class="service-card fade-in">
+        <img src="images/yoga.jpg" alt="Yoga Class">
+        <h3>Yoga for Flexibility</h3>
+        <p>Improve flexibility, reduce stress, and enhance mind-body connection.</p>
+        <div class="service-footer">
+          <span class="price">₹500/session</span>
+          <input type="number" min="0" value="0" class="quantity" data-service="Yoga for Flexibility" data-price="500">
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card fade-in">
+        <img src="images/strength.jpg" alt="Strength Training">
+        <h3>Strength Training</h3>
+        <p>Build muscle, tone your body, and improve overall strength.</p>
+        <div class="service-footer">
+          <span class="price">₹700/session</span>
+          <input type="number" min="0" value="0" class="quantity" data-service="Strength Training" data-price="700">
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card fade-in">
+        <img src="images/cardio.jpg" alt="Cardio Training">
+        <h3>Cardio Blast</h3>
+        <p>High-energy cardio sessions to boost stamina and burn calories.</p>
+        <div class="service-footer">
+          <span class="price">₹400/session</span>
+          <input type="number" min="0" value="0" class="quantity" data-service="Cardio Blast" data-price="400">
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card fade-in">
+        <img src="images/nutrition.jpg" alt="Nutrition Plan">
+        <h3>Nutrition Plan</h3>
+        <p>Personalized diet plans to complement your fitness journey.</p>
+        <div class="service-footer">
+          <span class="price">₹300/session</span>
+          <input type="number" min="0" value="0" class="quantity" data-service="Nutrition Plan" data-price="300">
+        </div>
+      </div>
+    </div>
+
+    <!-- Book Buttons -->
+    <div class="book-buttons fade-in">
+      <button id="whatsapp-btn" class="cta-btn">Book via WhatsApp</button>
+      <button id="email-btn" class="cta-btn">Book via Email</button>
+    </div>
+  </section>
+  <script>
+  // Inline JS for buttons
+  document.addEventListener("DOMContentLoaded", () => {
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    const emailBtn = document.getElementById('email-btn');
+
+    function getSelectedServices() {
+      const quantities = document.querySelectorAll('.quantity');
+      let selected = [];
+      quantities.forEach(q => {
+        const qty = parseInt(q.value);
+        if (qty > 0) {
+          selected.push({
+            name: q.dataset.service,
+            quantity: qty,
+            price: q.dataset.price
+          });
+        }
+      });
+      return selected;
+    }
+
+    function generateBookingMessage() {
+      const services = getSelectedServices();
+      if (services.length === 0) {
+        alert("Please select at least one class!");
+        return null;
+      }
+      let message = "Hello, I want to book the following classes:\n";
+      let total = 0;
+      services.forEach(s => {
+        message += `- ${s.name}: ${s.quantity} session(s) (₹${s.price} each)\n`;
+        total += s.quantity * s.price;
+      });
+      message += `Total: ₹${total}`;
+      return encodeURIComponent(message);
+    }
+
+    // WhatsApp Button
+    whatsappBtn.addEventListener('click', () => {
+      const message = generateBookingMessage();
+      if(message){
+        window.open(`https://wa.me/919958792286?text=${message}`, '_blank');
+      }
+    });
+
+    // Email Button
+    emailBtn.addEventListener('click', () => {
+      const message = generateBookingMessage();
+      if(message){
+        window.location.href = `mailto:animesansaryt@gmail.com?subject=Class Booking&body=${message}`;
+      }
+    });
+  });
+</script>
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 FitLife | Contact us: <a href="mailto:animesansaryt@gmail.com">Email</a> | <a href="https://wa.me/919958792286" target="_blank">WhatsApp</a></p>
+      <div class="socials">
+        <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+        <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
